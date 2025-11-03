@@ -41,9 +41,9 @@ const NavBar = () => {
           key={index}
           className="rounded-lg bg-white/90 p-5 shadow-lg ring-1 ring-white/40 transition hover:-translate-y-1 hover:shadow-xl"
         >
-          {item.imageUrl && (
+          { (
               <img
-                src={'/news.jpg'}
+                src={item.imageUrl && item.imageUrl.trim().length > 0 ? item.imageUrl : '/news.jpg'}
                 alt={item.title ?? 'News image'}
                 className="mb-3 h-40 w-full rounded-md object-cover"
               />
@@ -53,6 +53,7 @@ const NavBar = () => {
           {item.url && (
             <a
               href={item.url}
+              target="_blank"
               className="mt-3 inline-block text-sm font-medium text-blue-600 hover:text-blue-700"
             >
               Read more →
